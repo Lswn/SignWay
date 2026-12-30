@@ -14,8 +14,17 @@ A **Minecraft Bedrock Edition** behavior pack that turns upright vanilla signs i
 
 > This is server-side behavior/script logic. On a multiplayer server only the server/world needs the pack enabled; regular players simply join. It is not necessary to install a copy on every client.
 
+## Quick Download and Install
+
+**[Download SignWay 1.2.0 (.mcaddon)](https://github.com/Lswn/SignWay/releases/download/v1.2.0/SignWay-1.2.0.mcaddon)** · [All releases](https://github.com/Lswn/SignWay/releases)
+
+1. Download the `.mcaddon` and open it with Minecraft to import it (double-click on Windows; on mobile choose Open with → Minecraft).
+2. Open your world → Settings → Behavior Packs → My Packs → activate SignWay for the world → enter the world.
+3. **No resource pack or experimental toggle is required.** Minecraft Bedrock 1.26.70+ is required. On a multiplayer server only the host/server needs it; see [Installation](#installation).
+
 ## Contents
 
+- [Quick Download and Install](#quick-download-and-install)
 - [Player Guide](#player-guide)
 - [Installation](#installation)
 - [Old Version Docs and Source Snapshot](#old-version-docs-and-source-snapshot)

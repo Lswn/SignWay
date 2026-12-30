@@ -14,8 +14,17 @@
 
 > 这是纯行为包/服务端脚本 Mod。多人时只需世界/服务器启用它，其他玩家正常进服即可，不需要每个客户端各装一份。
 
+## 玩家快速下载与安装
+
+**[下载 SignWay 1.2.0（.mcaddon）](https://github.com/Lswn/SignWay/releases/download/v1.2.0/SignWay-1.2.0.mcaddon)** · [查看 Releases](https://github.com/Lswn/SignWay/releases)
+
+1. 下载 `.mcaddon`，用 Minecraft 打开它完成导入（Windows 可双击；手机用“打开方式”选择 Minecraft）。
+2. 进入世界 → 设置 → 行为包 → 在“我的包”中找到 SignWay → 激活到世界 → 进入游戏。
+3. **不需要资源包或实验玩法**；需要 Minecraft 基岩版 1.26.70 或更高。多人服务器只需服主安装，详细步骤见[安装](#安装)。
+
 ## 目录
 
+- [玩家快速下载与安装](#玩家快速下载与安装)
 - [玩家使用说明](#玩家使用说明)
 - [安装](#安装)
 - [历史版本文档与源码快照](#历史版本文档与源码快照)
