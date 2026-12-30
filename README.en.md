@@ -10,7 +10,7 @@ A **Minecraft Bedrock Edition** behavior pack that turns upright vanilla signs i
 - Script dependencies: `@minecraft/server 2.8.0` and `@minecraft/server-ui 2.1.0` (stable, no experimental toggles)
 - Behavior-pack header UUID: `205547d9-7057-4e9d-958a-196a94597f8c`
 - Script module UUID: `168d728e-5d2f-47e9-96f7-9e474fab780d`
-- Release artifact: `dist/SignWay-1.2.0.mcaddon` (12,263 bytes, SHA-256 `9aa4403c4a61b7f7e40bb985b99847d3dc199b7521312b6a26f376e07b5b4579`)
+- Release artifact: `dist/SignWay-1.2.0.mcaddon` (12,950 bytes, SHA-256 `7df603dc82a545524774e0e31483da3ac584cb5a2d8a57bc0dcdb4480e772ce7`)
 
 > This is server-side behavior/script logic. On a multiplayer server only the server/world needs the pack enabled; regular players simply join. It is not necessary to install a copy on every client.
 
@@ -32,6 +32,7 @@ A **Minecraft Bedrock Edition** behavior pack that turns upright vanilla signs i
 - [Implementation Structure](#implementation-structure)
 - [Replication Specification for Other AI Agents](#replication-specification-for-other-ai-agents)
 - [Verified Results and Known Limitations](#verified-results-and-known-limitations)
+- [License](#license)
 - [FAQ](#faq)
 
 ## Player Guide
@@ -236,6 +237,10 @@ Known boundaries:
 - The Mod only reads sign text and maintains its own registry; it does not make signs unbreakable/explosion-proof or restore them. Normal left-click is protected by interaction logic; sneak+left-click still breaks vanilla.
 - Unloaded chunk `getBlock()===undefined` does not mean the sign is absent and must be preserved. Verify on third-party servers whose script API behavior differs.
 - Release is `DEBUG=false` with no player-facing diagnostic events; `signway:scan/list/menu` are ordinary gameplay commands requiring no cheats.
+
+## License
+
+This project is licensed under the [MIT License](LICENSE). You are free to use, modify and redistribute it, including commercially, provided that the copyright notice and license notice are retained. The software is provided "as is", without warranty of any kind.
 
 ## FAQ
 

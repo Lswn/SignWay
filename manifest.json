@@ -2,9 +2,9 @@
   "format_version": 2,
   "metadata": {
     "authors": [
-      "Built for Player21576363"
+      "Lswn"
     ],
-    "license": "Personal custom add-on",
+    "license": "MIT",
     "product_type": "addon"
   },
   "header": {
