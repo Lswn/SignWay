@@ -3,6 +3,7 @@ import {
   BlockVolume,
   CommandPermissionLevel,
   CustomCommandStatus,
+  EntityComponentTypes,
   SignSide,
   system,
   world
@@ -19,6 +20,9 @@ const MAX_LABEL_LENGTH = 60;
 const PAGE_SIZE = 8;
 const DEFAULT_SCAN_RADIUS = 24;
 const PENDING_REFRESH_TTL = 1200;
+const LEASH_FOLLOW_RADIUS = 16;
+// Parrots are special (shoulder-perching); leave them for a later iteration.
+const IGNORED_LEASH_COMPANION_TYPES = new Set(["minecraft:parrot"]);
 
 // All vanilla sign block IDs in Bedrock 1.26.70 (includes hanging and the new poplar wood).
 const SIGN_TYPE_LIST = [
@@ -562,6 +566,148 @@ function arrivalCandidatesUnloaded(entry) {
   return out;
 }
 
+function collectLeashedCompanions(player) {
+  const companions = [];
+  let entities;
+  try {
+    entities = player.dimension.getEntities({
+      location: player.location,
+      maxDistance: LEASH_FOLLOW_RADIUS,
+      excludeTypes: ["minecraft:player"]
+    });
+  } catch (error) {
+    console.warn(`[SignWay] Could not query nearby leashed animals: ${error}`);
+    return companions;
+  }
+
+  for (const entity of entities) {
+    try {
+      if (!entity || entity.isValid === false) continue;
+      if (IGNORED_LEASH_COMPANION_TYPES.has(entity.typeId)) continue;
+      const leashable = entity.getComponent(EntityComponentTypes.Leashable);
+      if (!leashable || leashable.isLeashed !== true) continue;
+      const holderId = leashable.leashHolderEntityId ?? leashable.leashHolder?.id;
+      if (holderId !== player.id) continue;
+      const at = entity.location;
+      companions.push({
+        entity,
+        offsetX: at.x - player.location.x,
+        offsetZ: at.z - player.location.z
+      });
+    } catch {
+      // Skip an entity that became invalid while iterating.
+    }
+  }
+  return companions;
+}
+
+function companionArrivalCandidates(anchor, companion) {
+  const out = [];
+  const seen = new Set();
+  const baseX = Math.floor(anchor.x);
+  const baseY = Math.floor(anchor.y);
+  const baseZ = Math.floor(anchor.z);
+
+  function add(x, y, z) {
+    const key = `${x}|${y}|${z}`;
+    if (seen.has(key)) return;
+    seen.add(key);
+    out.push({ x, y, z });
+  }
+
+  // First try to preserve the animal's rough relative position.
+  const offsetX = Math.round(companion.offsetX);
+  const offsetZ = Math.round(companion.offsetZ);
+  if (Math.abs(offsetX) <= 6 && Math.abs(offsetZ) <= 6 && (offsetX !== 0 || offsetZ !== 0)) {
+    add(baseX + offsetX, baseY, baseZ + offsetZ);
+  }
+  // Then search rings around the player for a clear standing cell.
+  for (let radius = 1; radius <= 3; radius++) {
+    for (let dx = -radius; dx <= radius; dx++) {
+      for (let dz = -radius; dz <= radius; dz++) {
+        if (Math.max(Math.abs(dx), Math.abs(dz)) !== radius) continue;
+        add(baseX + dx, baseY, baseZ + dz);
+      }
+    }
+  }
+  return out;
+}
+
+function teleportLeashedCompanions(player, companions) {
+  const summary = { moved: 0, failed: 0 };
+  if (!companions || companions.length === 0) return summary;
+  const dimension = player.dimension;
+  const anchor = player.location;
+  const usedCells = new Set([
+    `${Math.floor(anchor.x)}|${Math.floor(anchor.y)}|${Math.floor(anchor.z)}`
+  ]);
+
+  for (const companion of companions) {
+    const entity = companion.entity;
+    let moved = false;
+    try {
+      if (!entity || entity.isValid === false) {
+        summary.failed++;
+        continue;
+      }
+      for (const cell of companionArrivalCandidates(anchor, companion)) {
+        const key = `${cell.x}|${cell.y}|${cell.z}`;
+        if (usedCells.has(key)) continue;
+        const below = tryGetBlock(dimension, cell.x, cell.y - 1, cell.z);
+        if (!isSolidGround(below) || isSignType(below)) continue;
+        if (!isOpenCell(tryGetBlock(dimension, cell.x, cell.y, cell.z))) continue;
+        if (!isOpenCell(tryGetBlock(dimension, cell.x, cell.y + 1, cell.z))) continue;
+        try {
+          entity.teleport({ x: cell.x + 0.5, y: cell.y, z: cell.z + 0.5 }, {
+            dimension,
+            checkForBlocks: true,
+            keepVelocity: false
+          });
+          usedCells.add(key);
+          moved = true;
+          break;
+        } catch {
+          // Try the next candidate cell.
+        }
+      }
+      if (!moved) {
+        try {
+          entity.teleport({ x: anchor.x, y: anchor.y, z: anchor.z }, {
+            dimension,
+            checkForBlocks: false,
+            keepVelocity: false
+          });
+          moved = true;
+        } catch (error) {
+          console.warn(`[SignWay] Could not teleport leashed companion ${entity.typeId}: ${error}`);
+        }
+      }
+    } catch (error) {
+      console.warn(`[SignWay] Leashed companion teleport failed: ${error}`);
+    }
+
+    if (!moved) {
+      summary.failed++;
+      continue;
+    }
+    summary.moved++;
+    // If the engine broke the lead during the jump, reconnect it to the
+    // same player now that the animal is next to them again.
+    try {
+      const leashable = entity.getComponent(EntityComponentTypes.Leashable);
+      if (leashable) {
+        const holderId = leashable.leashHolderEntityId ?? leashable.leashHolder?.id;
+        if (leashable.isLeashed !== true || holderId !== player.id) {
+          leashable.leashTo(player);
+        }
+      }
+    } catch (error) {
+      console.warn(`[SignWay] Could not restore leash for ${entity.typeId}: ${error}`);
+    }
+  }
+  return summary;
+}
+
 async function teleportToSign(player, entry) {
   if (!player || player.isValid === false) {
     return { ok: false, notice: "§c[木牌传送] 玩家已离线。" };
@@ -604,6 +750,7 @@ async function teleportToSign(player, entry) {
     return { ok: false, notice: "§c[木牌传送] 目标木牌旁没有找到安全落脚点。" };
   }
 
+  const companions = collectLeashedCompanions(player);
   let lastError;
   for (const location of candidates) {
     try {
@@ -612,6 +759,7 @@ async function teleportToSign(player, entry) {
         checkForBlocks: true,
         keepVelocity: false
       });
+      const companionResult = teleportLeashedCompanions(player, companions);
       try {
         targetDimension.playSound("mob.endermen.portal", location, {
           volume: 0.7,
@@ -620,8 +768,14 @@ async function teleportToSign(player, entry) {
       } catch {
         // Sound is cosmetic only.
       }
-      player.sendMessage(`${PREFIX}§a已传送到「${primaryLabel(entry)}」§r（${dimensionLabel(entry.dim)}）。`);
-      return { ok: true };
+      const companionNote = companionResult.moved > 0
+        ? `，随行拴绳动物 ${companionResult.moved} 只`
+        : "";
+      player.sendMessage(`${PREFIX}§a已传送到「${primaryLabel(entry)}」§r（${dimensionLabel(entry.dim)}${companionNote}）。`);
+      if (companionResult.failed > 0) {
+        player.sendMessage(`${PREFIX}§c有 ${companionResult.failed} 只拴绳动物未能跟上传送。`);
+      }
+      return { ok: true, companions: companionResult };
     } catch (error) {
       lastError = error;
     }

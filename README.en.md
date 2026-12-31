@@ -2,21 +2,21 @@
 
 [简体中文](README.md) | **English**
 
-A **Minecraft Bedrock Edition** behavior pack that turns upright vanilla signs into teleport anchors. Signs are still written and edited in the vanilla editor. **One left-click on a freestanding sign standing on top of a block** opens a same-dimension destination list; selecting another upright sign's text teleports the player next to that sign, in the spirit of the Don't Starve sign-teleport idea. Works in single-player, LAN worlds and multiplayer servers.
+A **Minecraft Bedrock Edition** behavior pack that turns upright vanilla signs into teleport anchors. Signs are still written and edited in the vanilla editor. **One left-click on a freestanding sign standing on top of a block** opens a same-dimension destination list; selecting another upright sign's text teleports the player next to that sign, in the spirit of the Don't Starve sign-teleport idea. Works in single-player, LAN worlds and multiplayer servers. Since 1.3.0, the teleport also brings along nearby animals leashed to the player (within 16 blocks); parrots are a special case left for the next iteration.
 
-- Current release: **1.2.0** — standalone behavior pack; no resource pack, no other Mods required
+- Current release: **1.3.0** — standalone behavior pack; no resource pack, no other Mods required
 - Developed/tested on: Minecraft for Windows Bedrock **1.26.71**
 - Minimum manifest engine: `[1, 26, 70]`
 - Script dependencies: `@minecraft/server 2.8.0` and `@minecraft/server-ui 2.1.0` (stable, no experimental toggles)
 - Behavior-pack header UUID: `205547d9-7057-4e9d-958a-196a94597f8c`
 - Script module UUID: `168d728e-5d2f-47e9-96f7-9e474fab780d`
-- Release artifact: `dist/SignWay-1.2.0.mcaddon` (12,950 bytes, SHA-256 `7df603dc82a545524774e0e31483da3ac584cb5a2d8a57bc0dcdb4480e772ce7`)
+- Release artifact: `dist/SignWay-1.3.0.mcaddon` (14,419 bytes, SHA-256 `12c586bf5766badfc66ee00a44238d11bd8faa8a7f65233af19ddbf23ca09618`)
 
 > This is server-side behavior/script logic. On a multiplayer server only the server/world needs the pack enabled; regular players simply join. It is not necessary to install a copy on every client.
 
 ## Quick Download and Install
 
-**[Download SignWay 1.2.0 (.mcaddon)](https://github.com/Lswn/SignWay/releases/download/v1.2.0/SignWay-1.2.0.mcaddon)** · [All releases](https://github.com/Lswn/SignWay/releases)
+**[Download SignWay 1.3.0 (.mcaddon)](https://github.com/Lswn/SignWay/releases/download/v1.3.0/SignWay-1.3.0.mcaddon)** · [All releases](https://github.com/Lswn/SignWay/releases)
 
 1. Download the `.mcaddon` and open it with Minecraft to import it (double-click on Windows; on mobile choose Open with → Minecraft).
 2. Open your world → Settings → Behavior Packs → My Packs → activate SignWay for the world → enter the world.
@@ -86,8 +86,8 @@ Commands are optional; clicking an upright sign is the main entry point.
 ### Windows local / self-hosted multiplayer world
 
 1. Back up the world, then fully exit Minecraft.
-2. Import `SignWay-1.2.0.mcaddon`, or copy the unpacked `SignWay/` behavior pack into the world/shared `behavior_packs` directory.
-3. Enable **SignWay 1.2.0 behavior pack** in world settings and re-enter the world.
+2. Import `SignWay-1.3.0.mcaddon`, or copy the unpacked `SignWay/` behavior pack into the world/shared `behavior_packs` directory.
+3. Enable **SignWay 1.3.0 behavior pack** in world settings and re-enter the world.
 4. Only the behavior pack is required. No resource pack or experimental toggle is needed.
 
 ### Bedrock Dedicated Server / hosted panel
@@ -97,17 +97,17 @@ Commands are optional; clicking an upright sign is the main entry point.
 3. In `<SERVER_ROOT>/worlds/<level-name>/world_behavior_packs.json`, preserve all other entries and replace the SignWay entry with:
 
 ```json
-{"pack_id":"205547d9-7057-4e9d-958a-196a94597f8c","version":[1,2,0]}
+{"pack_id":"205547d9-7057-4e9d-958a-196a94597f8c","version":[1,3,0]}
 ```
 
 4. Restart and check logs for SignWay script/dependency errors. `world_resource_packs.json` is not needed.
-5. Ordinary member interaction/building permissions suffice. Do not make every player an operator or enable cheats for this. The server must support the script APIs above; upgrade older versions to 1.2.0.
+5. Ordinary member interaction/building permissions suffice. Do not make every player an operator or enable cheats for this. The server must support the script APIs above; upgrade older versions to 1.3.0.
 
 Once A joins, places and writes an upright sign, B can left-click it in the same dimension. For multiplayer acceptance, ideally use two normal non-OP accounts on the server.
 
 ## Old Version Docs and Source Snapshot
 
-The main README covers current1.2.0 only. Earlier versions have separate Chinese and English records under `docs/old/`:
+The main README keeps the continuous design record for current 1.3.0 and the previous 1.2.0 iteration. Earlier versions have separate Chinese and English records under `docs/old/`:
 
 | Old version | Chinese | English |
 |---|---|---|
@@ -116,9 +116,21 @@ The main README covers current1.2.0 only. Earlier versions have separate Chinese
 | 1.1.0 | [Old_Version_1.1.0.md](docs/old/Old_Version_1.1.0.md) | [Old_Version_1.1.0.en.md](docs/old/Old_Version_1.1.0.en.md) |
 | 1.1.1 | [Old_Version_1.1.1.md](docs/old/Old_Version_1.1.1.md) | [Old_Version_1.1.1.en.md](docs/old/Old_Version_1.1.1.en.md) |
 
-The current final1.x release is1.2.0, which is also the current release. [legacy/SignWay-1.x-source.zip](legacy/SignWay-1.x-source.zip) is the complete final1.x source snapshot with bilingual historical docs, retained for rollback/audit or as the old line when a future2.x appears; see [legacy/SHA256SUMS.txt](legacy/SHA256SUMS.txt). Known old issues are not carried into current.
+The current release is 1.3.0. [legacy/SignWay-1.x-source.zip](legacy/SignWay-1.x-source.zip) is the complete source snapshot of the previous 1.2.0 release with bilingual historical docs, retained for rollback/audit or as the old line when a future 2.x appears; see [legacy/SHA256SUMS.txt](legacy/SHA256SUMS.txt). Known old issues are not carried into current.
 
 ## Current Version Design
+
+### 1.3.0 — Teleport together with animals leashed to the player
+
+Requested behavior: when teleporting, if there are nearby animals tied with a lead whose lead is held by the player (that is, leashed to the player), bring them along. Parrots are a special case and are deferred to the next iteration.
+
+- **Detection**: before teleporting, scan entities within 16 blocks using `player.dimension.getEntities({ location: player.location, maxDistance: 16, excludeTypes: ["minecraft:player"] })`. Read `EntityComponentTypes.Leashable` (`minecraft:leashable`) and require `isLeashed === true` with `leashHolderEntityId` (or `leashHolder.id`) equal to the teleporting player's `id`. Animals tied to fences, leashed to another player, or not leashed at all do not follow.
+- **Parrots**: explicitly skip `minecraft:parrot`; shoulder/special parrot behaviour is not handled in this version and is left for the next iteration.
+- **Teleport order**: record the matching animals and their horizontal offsets relative to the player, then teleport the player using the existing logic. After the player arrives, move each animal to a safe cell near the player (prefer keeping its relative offset; otherwise search rings 1–3 blocks around the player for a cell with solid ground and two air blocks, reserving distinct cells so animals do not share one). `teleport` uses `checkForBlocks: true`; if no safe cell is available, fall back to the player's cell without block checking.
+- **Leash continuity**: after an animal arrives, inspect its leash component; if the engine broke the lead or changed the holder during the jump, call `leashable.leashTo(player)` to reconnect it to the same player. The implementation does not call `unleash()` first, so it does not drop lead items or deliberately release animals; fence-tied animals are untouched.
+- **Messages**: success text includes “随行拴绳动物 N 只” (N leashed animals came along). Animals that truly cannot be moved produce an extra notice with the failed count; they are not silently forgotten and do not make the player teleport fail.
+- **Limits**: only a 16-block radius, same dimension only, only animals leashed to the teleporting player. SignWay still enforces strict dimension isolation.
+- **Verification**: a Node harness mocking the `@minecraft/server` 2.8.0 behaviors drives the packaged teleport entry point. It covers only-player-leashed animals, excluding parrots/fence/other-player/unleashed/out-of-radius entities, safe distinct cells, leash reconnection after a break, fallback when checked cells fail, partial-failure notices, and unchanged teleport when no animals qualify. **In-game acceptance with real leashed animals has not been completed**; verify the follow and leash-retention behavior in a test world first.
 
 ### 1.2.0 — Only upright signs placed on blocks participate
 
@@ -141,7 +153,7 @@ The user asked to exclude signs mounted on chests and count only signs placed on
 
 ```text
 SignWay/
-├── manifest.json            # format_version 2; header/script 1.2.0; server + server-ui deps
+├── manifest.json            # format_version 2; header/script 1.3.0; server + server-ui deps
 ├── pack_icon.png             # pixel sign-portal icon
 ├── scripts/main.js           # all logic (~1,000 lines, no third-party libraries)
 └── texts/{languages.json,zh_CN.lang,en_US.lang}
@@ -159,7 +171,9 @@ world.afterEvents.entityHitBlock ── hit a sign ──> openMenuFromAttack(pl
                                                         │
                                          selected entry ──> teleportToSign(player, entry)
                                                         │ dimension check → target still a sign
+                                                        │ → collect animals leashed to the player within 16 blocks
                                                         │ → try safe candidate cells with checkForBlocks
+                                                        │ → move animals beside the player and reconnect leads
                                                         ▼
                                                    success sound + message
 ```
@@ -169,6 +183,7 @@ world.afterEvents.entityHitBlock ── hit a sign ──> openMenuFromAttack(pl
 - `scanArea()` enumerates only already-loaded blocks; `updateEntryFromBlock()` accepts only `isRegistryEligibleSign`. `syncDimension()` prunes only when a real block is readable and confirmed not an eligible upright sign/blank. `getBlock()===undefined` (unloaded) must keep the registry record; update text when the chunk is readable.
 - `openSignMenu()` is an async paging loop around ActionForm. It handles `UserBusy`, cancellation, previous/next page, scans, filters and sorts by same-dimension distance; `finally` clears busy/rate-gate state.
 - `arrivalCandidatesLoaded/Unloaded` build candidate cells next to the sign. `teleport(location,{dimension:player.dimension,checkForBlocks:true,keepVelocity:false})` tries them.
+- `collectLeashedCompanions` / `teleportLeashedCompanions`: collect only non-player entities within 16 blocks whose `isLeashed` is true and whose `leashHolder` is the teleporting player (parrots are skipped in this version); after the player arrives, find nearby safe cells, restore the lead with `leashTo(player)` when needed, and report moved/failed counts.
 - `registerDebugTools()` has effect only when `DEBUG=true`; the release uses `DEBUG=false`, so no player-accessible debug script events exist.
 
 ## Replication Specification for Other AI Agents
@@ -183,11 +198,11 @@ Goal: rebuild equivalent behavior in an empty Add-on project, not merely a cosme
 
 ### Steps to replicate
 
-1. **Scaffold**: create `manifest.json` (header/script current1.2.0, server + server-ui deps, pack icon, zh_CN/en_US metadata); ensure the game recognizes it as a behavior pack.
+1. **Scaffold**: create `manifest.json` (header/script current1.3.0, server + server-ui deps, pack icon, zh_CN/en_US metadata); ensure the game recognizes it as a behavior pack.
 2. **Persistent registry**: dimension normalization; sign type list across wood types; a separate upright-only predicate (standing allowed, wall/hanging excluded); sign key; read both sides via `getText/getRawText`; world dynamic property load/save. Registration, refresh, scanning and target validation must share that predicate.
 3. **Discovery/sync**: subscribe to after-place, before-interact (do not cancel editing), after-break; pending-refresh queue processed every 10 ticks; ignore blank text. On first spawn schedule a scan after 20 ticks; every 100 ticks scan as the player moves; when opening the menu sync the current dimension and scan nearby signs. **The unloaded check is critical**: `getBlock()` returning `undefined` only means unreadable right now, not removed; sync/pending-refresh/teleport validation must retain it. Prune only when an actual block is read and confirmed non-sign/blank.
 4. **List UI**: ActionFormData, 8 per page, sorted by distance; only current dimension, exclude current key, ignore blanks; show label/dimension/distance and prev/next buttons.
-5. **Safe teleport**: verify target is still a same-dimension sign and refresh its text; generate nearby supported footing candidates; use `teleport(...,{checkForBlocks:true})`; handle missing target/no safe spot with explicit messages; keep the second dimension check.
+5. **Safe teleport**: verify target is still a same-dimension sign and refresh its text; generate nearby supported footing candidates; use `teleport(...,{checkForBlocks:true})`; handle missing target/no safe spot with explicit messages; keep the second dimension check. Before the jump, collect non-player entities within 16 blocks that have `minecraft:leashable`, `isLeashed`, and the teleporting player as holder (parrots deferred); after the player arrives, place them in nearby safe cells and ensure the lead is still or again connected via `leashTo(player)`.
 6. **Single-click interaction**: `afterEvents.entityHitBlock`, only for players attacking eligible upright signs; quick per-player debounce. Keep `beforeEvents.playerBreakBlock` protecting non-sneaking upright signs as fallback; allow sneaking breaks. Ignore wall/hanging signs before cancellation so they stay vanilla.
 7. **Optional commands**: register scan/list/menu from `system.beforeEvents.startup` via `customCommandRegistry`; Any + cheats not required. Before-event callbacks cannot mutate directly; defer with `system.run`.
 8. **Multiplayer isolation**: key all temporary UI locks/debounce by `player.id`; only registry/pending refresh is world-shared. Avoid one global boolean menu lock.
@@ -203,6 +218,7 @@ Goal: rebuild equivalent behavior in an empty Add-on project, not merely a cosme
 | Current excluded | Open list on upright sign A | A absent; other same-world written upright signs present |
 | Upright vs wall filter | Write `GroundTeleport` on upright sign and `ChestLabel` on a wall sign mounted to chest; `/signway:scan`, debugstate/list | Only upright counted once/registered; written chest wall sign physically exists but absent from registry, not a destination, clicking it does not open menu |
 | Same-dimension teleport | Choose "Square" | Lands beside target at a safe spot with success message |
+| Leashed animals follow | Teleport while holding a lead with 1–2 animals (cow, sheep); include fence-tied, unleashed and parrot controls | Only animals leashed to the teleporting player come along, land near the player with leads still connected; fence/unleashed/parrot stay; moved count is reported |
 | Repeated distant round trips | Two signs in one dimension, one near/one far. Teleport far, reopen list/menu, teleport back, never rejoin | Both stay registered and usable repeatedly; unloaded signs do not vanish, only confirmed removed signs prune after loading |
 | Dimension isolation | Put signs in all dimensions simultaneously; list/teleport | Each dimension shows only its own; cross-dimension fails |
 | Pagination | >8 written signs in one dimension | Previous/next work; button indices map to right targets |
@@ -235,6 +251,7 @@ Known boundaries:
 - Safe arrival, dimension isolation and standing filtering were tested locally, not stress-tested with many players on a public production server.
 - 200 records is the design cap; server must allow ordinary members to place/break/interact normally.
 - The Mod only reads sign text and maintains its own registry; it does not make signs unbreakable/explosion-proof or restore them. Normal left-click is protected by interaction logic; sneak+left-click still breaks vanilla.
+- The 1.3.0 leash follow covers only Overworld/Nether/End same-dimension animals within 16 blocks whose lead is held by the teleporting player; parrots are deferred to the next version. This feature has logic-level mock verification only; real in-game animal teleport and leash retention still need acceptance testing.
 - Unloaded chunk `getBlock()===undefined` does not mean the sign is absent and must be preserved. Verify on third-party servers whose script API behavior differs.
 - Release is `DEBUG=false` with no player-facing diagnostic events; `signway:scan/list/menu` are ordinary gameplay commands requiring no cheats.
 
@@ -244,13 +261,15 @@ This project is licensed under the [MIT License](LICENSE). You are free to use, 
 
 ## FAQ
 
-**Why does left-click not open the list?** Confirm you are not sneaking and that you clicked an upright sign standing on top of a block. Wall signs, hanging signs and chest-side label signs are decoration only. A single normal left-click suffices; old1.0.0 required holding. Update to1.2.0 and fully restart.
+**Why does left-click not open the list?** Confirm you are not sneaking and that you clicked an upright sign standing on top of a block. Wall signs, hanging signs and chest-side label signs are decoration only. A single normal left-click suffices; old1.0.0 required holding. Update to 1.3.0 and fully restart.
 
 **Where did signs from another dimension go?** Deliberate strict per-dimension isolation: visit that dimension to see and use them; cannot teleport across dimensions. Switching dimensions does not destroy records.
 
 **Why does a sign attached to a wall/chest not participate?** 1.2.0 only treats standing signs as anchors. Wall/hanging signs still accept vanilla editing but never enter registry, menu or destinations.
 
-**Why is a distant sign sometimes missing from the list?** Current1.2.0 keeps records in unloaded chunks and removes only a readable block confirmed no longer a sign or emptied. If it still occurs, confirm client/server1.2.0 and record coordinates/load state; old1.1.0 unloaded-record deletion is fixed.
+**Why is a distant sign sometimes missing from the list?** Current 1.3.0 keeps records in unloaded chunks and removes only a readable block confirmed no longer a sign or emptied. If it still occurs, confirm client/server 1.3.0 and record coordinates/load state; old1.1.0 unloaded-record deletion is fixed.
+
+**Will animals I am leading teleport with me?** Yes. 1.3.0 scans animals within 16 blocks whose lead is held by the teleporting player (parrots excluded), moves them to safe nearby positions after the player arrives, and keeps or restores the lead. Fence-tied, unleashed or far-away animals stay behind; if no space is available, the chat reports how many could not follow.
 
 **Can teleport put me inside a wall?** The script builds arrival candidates around the target sign for loaded/unloaded chunks and tries them with `teleport(...,{checkForBlocks:true})`. Failure reports no safe arrival; cross-dimension teleport is rejected.
 
