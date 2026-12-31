@@ -4,6 +4,7 @@ import {
   CommandPermissionLevel,
   CustomCommandStatus,
   EntityComponentTypes,
+  EquipmentSlot,
   SignSide,
   system,
   world
@@ -21,8 +22,11 @@ const PAGE_SIZE = 8;
 const DEFAULT_SCAN_RADIUS = 24;
 const PENDING_REFRESH_TTL = 1200;
 const LEASH_FOLLOW_RADIUS = 16;
-// Parrots are special (shoulder-perching); leave them for a later iteration.
-const IGNORED_LEASH_COMPANION_TYPES = new Set(["minecraft:parrot"]);
+const LEAD_ITEM_ID = "minecraft:lead";
+// Parrots are the special leash case: they can perch on the player's shoulder
+// and follow without a spare lead item held in hand. Other animals leashed to
+// the player are brought along only while the player is actually holding a lead.
+const SPECIAL_LEASH_COMPANION_TYPES = new Set(["minecraft:parrot"]);
 
 // All vanilla sign block IDs in Bedrock 1.26.70 (includes hanging and the new poplar wood).
 const SIGN_TYPE_LIST = [
@@ -568,6 +572,7 @@ function arrivalCandidatesUnloaded(entry) {
 
 function collectLeashedCompanions(player) {
   const companions = [];
+  const holdingLead = isHoldingLead(player);
   let entities;
   try {
     entities = player.dimension.getEntities({
@@ -583,9 +588,9 @@ function collectLeashedCompanions(player) {
   for (const entity of entities) {
     try {
       if (!entity || entity.isValid === false) continue;
-      if (IGNORED_LEASH_COMPANION_TYPES.has(entity.typeId)) continue;
       const leashable = entity.getComponent(EntityComponentTypes.Leashable);
       if (!leashable || leashable.isLeashed !== true) continue;
+      if (!holdingLead && !SPECIAL_LEASH_COMPANION_TYPES.has(entity.typeId)) continue;
       // In current Bedrock, leashHolderEntityId can be the holder's TYPE id
       // (for example "minecraft:player"), so compare the actual holder entity
       // id first. Fall back to leashHolderEntityId only when no holder object
@@ -603,6 +608,31 @@ function collectLeashedCompanions(player) {
     }
   }
   return companions;
+}
+
+function isHoldingLead(player) {
+  try {
+    const equippable = player.getComponent(EntityComponentTypes.Equippable);
+    if (!equippable) return false;
+    for (const slot of [EquipmentSlot.Mainhand, EquipmentSlot.Offhand]) {
+      try {
+        if (equippable.getEquipment(slot)?.typeId === LEAD_ITEM_ID) return true;
+      } catch {
+        // Try the other hand if a slot cannot be read.
+      }
+    }
+  } catch {
+    // Treat an unavailable inventory as "no lead in hand".
+  }
+  return false;
+}
+
+function isRidingPlayer(entity, player) {
+  try {
+    return entity.getComponent("minecraft:riding")?.entityRidingOn?.id === player.id;
+  } catch {
+    return false;
+  }
 }
 
 function companionArrivalCandidates(anchor, companion) {
@@ -654,36 +684,42 @@ function teleportLeashedCompanions(player, companions) {
         summary.failed++;
         continue;
       }
-      for (const cell of companionArrivalCandidates(anchor, companion)) {
-        const key = `${cell.x}|${cell.y}|${cell.z}`;
-        if (usedCells.has(key)) continue;
-        const below = tryGetBlock(dimension, cell.x, cell.y - 1, cell.z);
-        if (!isSolidGround(below) || isSignType(below)) continue;
-        if (!isOpenCell(tryGetBlock(dimension, cell.x, cell.y, cell.z))) continue;
-        if (!isOpenCell(tryGetBlock(dimension, cell.x, cell.y + 1, cell.z))) continue;
-        try {
-          entity.teleport({ x: cell.x + 0.5, y: cell.y, z: cell.z + 0.5 }, {
-            dimension,
-            checkForBlocks: true,
-            keepVelocity: false
-          });
-          usedCells.add(key);
-          moved = true;
-          break;
-        } catch {
-          // Try the next candidate cell.
+      if (isRidingPlayer(entity, player)) {
+        // A parrot already perched on the player is carried by
+        // player.teleport(); do not pull it off the shoulder.
+        moved = true;
+      } else {
+        for (const cell of companionArrivalCandidates(anchor, companion)) {
+          const key = `${cell.x}|${cell.y}|${cell.z}`;
+          if (usedCells.has(key)) continue;
+          const below = tryGetBlock(dimension, cell.x, cell.y - 1, cell.z);
+          if (!isSolidGround(below) || isSignType(below)) continue;
+          if (!isOpenCell(tryGetBlock(dimension, cell.x, cell.y, cell.z))) continue;
+          if (!isOpenCell(tryGetBlock(dimension, cell.x, cell.y + 1, cell.z))) continue;
+          try {
+            entity.teleport({ x: cell.x + 0.5, y: cell.y, z: cell.z + 0.5 }, {
+              dimension,
+              checkForBlocks: true,
+              keepVelocity: false
+            });
+            usedCells.add(key);
+            moved = true;
+            break;
+          } catch {
+            // Try the next candidate cell.
+          }
         }
-      }
-      if (!moved) {
-        try {
-          entity.teleport({ x: anchor.x, y: anchor.y, z: anchor.z }, {
-            dimension,
-            checkForBlocks: false,
-            keepVelocity: false
-          });
-          moved = true;
-        } catch (error) {
-          console.warn(`[SignWay] Could not teleport leashed companion ${entity.typeId}: ${error}`);
+        if (!moved) {
+          try {
+            entity.teleport({ x: anchor.x, y: anchor.y, z: anchor.z }, {
+              dimension,
+              checkForBlocks: false,
+              keepVelocity: false
+            });
+            moved = true;
+          } catch (error) {
+            console.warn(`[SignWay] Could not teleport leashed companion ${entity.typeId}: ${error}`);
+          }
         }
       }
     } catch (error) {

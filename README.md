@@ -2,21 +2,21 @@
 
 [简体中文](README.md) | [English](README.en.md)
 
-一个给 **Minecraft 基岩版** 用的「木牌传送」行为包：木牌仍然按原版方式写字，**左键单击立在地面/方块顶面的立式木牌**会打开本世界的传送列表，点另一块立式木牌的文字就能传送到它旁边，像《饥荒》里的木牌传送点。适合单人、局域网和多人服务器。1.3.1 起，传送时还会带上玩家手中拴绳连接的附近动物（16 格内）；鹦鹉这种特殊情形暂不处理，留到下个版本。
+一个给 **Minecraft 基岩版** 用的「木牌传送」行为包：木牌仍然按原版方式写字，**左键单击立在地面/方块顶面的立式木牌**会打开本世界的传送列表，点另一块立式木牌的文字就能传送到它旁边，像《饥荒》里的木牌传送点。适合单人、局域网和多人服务器。1.3.2 起，传送时还会带上玩家手中拴绳连接的附近动物（16 格内）：普通动物要求主手或副手实际握着拴绳，否则不传送；鹦鹉作为特殊情况会跟随，并支持停在肩头时随玩家传送。
 
-- 当前发布版：**1.3.1**（独立行为包，不需要资源包，不依赖其他 Mod）
+- 当前发布版：**1.3.2**（独立行为包，不需要资源包，不依赖其他 Mod）
 - 开发/实测版本：Minecraft for Windows 基岩版 **1.26.71**
 - 清单最低版本：`min_engine_version = [1, 26, 70]`
 - 脚本依赖：`@minecraft/server 2.8.0`、`@minecraft/server-ui 2.1.0`（均为稳定版，不需要实验玩法）
 - 行为包 header UUID：`205547d9-7057-4e9d-958a-196a94597f8c`
 - 脚本模块 UUID：`168d728e-5d2f-47e9-96f7-9e474fab780d`
-- 发布文件：`dist/SignWay-1.3.1.mcaddon`（14,580 字节，SHA-256 `89cdf9b23c1343cd5b5aef2c98f5d9788f9a1269e8805bdcbe795f38a41107a9`）
+- 发布文件：`dist/SignWay-1.3.2.mcaddon`（15,039 字节，SHA-256 `0eea467a74b9c417d25a38575aaded09c2f9768db179dcaefc05f3ae4086e974`）
 
 > 这是纯行为包/服务端脚本 Mod。多人时只需世界/服务器启用它，其他玩家正常进服即可，不需要每个客户端各装一份。
 
 ## 玩家快速下载与安装
 
-**[下载 SignWay 1.3.1（.mcaddon）](https://github.com/Lswn/SignWay/releases/download/v1.3.1/SignWay-1.3.1.mcaddon)** · [查看 Releases](https://github.com/Lswn/SignWay/releases)
+**[下载 SignWay 1.3.2（.mcaddon）](https://github.com/Lswn/SignWay/releases/download/v1.3.2/SignWay-1.3.2.mcaddon)** · [查看 Releases](https://github.com/Lswn/SignWay/releases)
 
 1. 下载 `.mcaddon`，用 Minecraft 打开它完成导入（Windows 可双击；手机用“打开方式”选择 Minecraft）。
 2. 进入世界 → 设置 → 行为包 → 在“我的包”中找到 SignWay → 激活到世界 → 进入游戏。
@@ -86,8 +86,8 @@
 ### Windows 本地/自己开多人世界
 
 1. 备份世界并完全退出游戏。
-2. 导入 `SignWay-1.3.1.mcaddon`（或把解包的 `SignWay/` 行为包放进世界/共享 `behavior_packs` 目录）。
-3. 在世界设置启用 **Sign Way 木牌传送 / SignWay 的 1.3.1 行为包**，重新进世界。
+2. 导入 `SignWay-1.3.2.mcaddon`（或把解包的 `SignWay/` 行为包放进世界/共享 `behavior_packs` 目录）。
+3. 在世界设置启用 **Sign Way 木牌传送 / SignWay 的 1.3.2 行为包**，重新进世界。
 4. 只需要行为包，不需要资源包，不需要开启任何实验性开关。
 
 ### Bedrock Dedicated Server / 面板服
@@ -97,17 +97,17 @@
 3. 在 `<SERVER_ROOT>/worlds/<level-name>/world_behavior_packs.json` 中保留其它条目，替换同 UUID 条目为：
 
 ```json
-{"pack_id":"205547d9-7057-4e9d-958a-196a94597f8c","version":[1,3,1]}
+{"pack_id":"205547d9-7057-4e9d-958a-196a94597f8c","version":[1,3,2]}
 ```
 
 4. 重启，确认日志无 SignWay 脚本/依赖错误。不需要改 `world_resource_packs.json`。
-5. 普通成员的正常交互/建造权限即可；不要把全服玩家设为 OP，也不要为此开作弊。服务端需支持上述脚本 API；旧版请升级到 1.3.1。
+5. 普通成员的正常交互/建造权限即可；不要把全服玩家设为 OP，也不要为此开作弊。服务端需支持上述脚本 API；旧版请升级到 1.3.2。
 
 A 进服放下并写好一块立式木牌后，B 用同维度普通左键即可看到；多账号实测建议由服主用两个普通非 OP 玩家执行。
 
 ## 历史版本文档与源码快照
 
-主 README 保留当前 1.3.1 与 1.3.0/1.2.0 的连续设计记录。更早版本的设计与实测记录移到了 `docs/old/`，每个版本均有中英文：
+主 README 保留当前 1.3.2 与 1.3.1/1.3.0/1.2.0 的连续设计记录。更早版本的设计与实测记录移到了 `docs/old/`，每个版本均有中英文：
 
 | 旧版本 | 中文 | English |
 |---|---|---|
@@ -116,13 +116,36 @@ A 进服放下并写好一块立式木牌后，B 用同维度普通左键即可�
 | 1.1.0 | [Old_Version_1.1.0.md](docs/old/Old_Version_1.1.0.md) | [Old_Version_1.1.0.en.md](docs/old/Old_Version_1.1.0.en.md) |
 | 1.1.1 | [Old_Version_1.1.1.md](docs/old/Old_Version_1.1.1.md) | [Old_Version_1.1.1.en.md](docs/old/Old_Version_1.1.1.en.md) |
 
-当前发布版为 1.3.1。[legacy/SignWay-1.x-source.zip](legacy/SignWay-1.x-source.zip) 是旧版 1.2.0 的完整源码快照，含双语历史全文，供回退、审计或以后出现 2.x 时保留旧线；校验见 [legacy/SHA256SUMS.txt](legacy/SHA256SUMS.txt)。旧版问题不会回填到当前版。
+当前发布版为 1.3.2。[legacy/SignWay-1.x-source.zip](legacy/SignWay-1.x-source.zip) 是旧版 1.2.0 的完整源码快照，含双语历史全文，供回退、审计或以后出现 2.x 时保留旧线；校验见 [legacy/SHA256SUMS.txt](legacy/SHA256SUMS.txt)。旧版问题不会回填到当前版。
 
 ## 当前版本设计与取舍
 
+### 1.3.2：修复鹦鹉特例，普通动物要求拴绳实际在手（实机验证）
+
+**用户要求：** 解决鹦鹉这种特殊情况；另外，除了需要特殊对待的拴绳，普通动物只要拴绳不在手上就不传送。
+
+**实现：**
+
+- 取消原先对 `minecraft:parrot` 的整类排除，16 格内 **拴在当前传送玩家身上的鹦鹉** 和其他动物一样纳入跟随列表。
+- 新增 `isHoldingLead(player)`：读取玩家的 `minecraft:equippable` 组件，检查主手（`Mainhand`，对应当前快捷栏槽位）或副手（`Offhand`）的物品 `typeId === "minecraft:lead"`。普通动物只有在主手或副手确实握着拴绳时才收集。
+- **鹦鹉是特例**：被拴绳拴在玩家身上的鹦鹉即使手里没有备用拴绳也跟随；已经被驯服并停在玩家肩头的鹦鹉则作为乘客由 `player.teleport()` 自动带过去，不要求手持拴绳。本版已实机验证这两种情况。
+- **普通动物没有手持拴绳时不传**：即使 `leashable.isLeashed === true` 且 `leashHolder.id === player.id`，只要主手和副手都不是拴绳，就跳过该实体。拴在栅栏、别的玩家或别的生物上的动物本来就不符合持有者条件，仍不跟随。
+- **肩头鹦鹉不被二次传送**：`teleportLeashedCompanions` 在玩家到达后检查实体的 `minecraft:riding.entityRidingOn.id === player.id`；已在玩家肩上的鹦鹉直接计入随行数量，不再 `teleport` 到地面格，避免把它从肩上拉下来。站立的拴绳鹦鹉仍走原来的安全落点与断绳重连逻辑。
+- 仍保留 16 格扫描半径、同维度传送、持有者优先比较 `leashHolder.id`、失败回退玩家格与 `leashTo(player)` 重连；不改任何游戏规则。
+
+**实机重要细节：** 本机 1.26.71 生存模式中，用一根拴绳拴住动物会消耗该物品；即使用掉最后一根后主手已空，动物仍会保持 `isLeashed=true` 并继续跟随玩家（实机截图 `06-1.3.2-single-lead-consumed.webp`）。因此本版按用户要求，普通动物在传送瞬间必须在主手或副手还留有一根拴绳才会跟随；如果刚用完最后一根，请再拿一根拴绳（或放到副手）再传送，否则普通动物会留在原地。
+
+**实机验证（Windows 1.26.71，测试世界，最终 1.3.2 发布包代码）：**
+
+1. **主手持有拴绳**：`main=minecraft:lead:1`、`off=empty`；用 API `leashTo(player)` 准备的牛、羊、鹦鹉均在 16 格内并拴到玩家，另有未拴绳猪作对照。调用发布包内的 `teleportToSign`（与菜单共用同一传送入口）传送到约 100 格外的平台：`ok=true`、`moved=3 failed=0`；牛、羊、鹦鹉都到了玩家身边，均 `leashed=true holder=player`；未拴绳猪留在原地。
+2. **主手切到皮革、副手为空**：`main=minecraft:leather:2`、`off=empty`，但物品栏里仍有拴绳；同样三只动物拴在玩家身上。传送结果 `moved=1 failed=0`：只有作为特例的鹦鹉跟随并保持 `leashed=true holder=player`；牛、羊留在约 101.2 格外的原平台，立即查询时仍显示 `leashed=true holder=player`，但确实没有被传送。
+3. **肩头鹦鹉**：驯服鹦鹉走到玩家身边后，报告显示 `playerRiders=minecraft:parrot:...`，主副手均为空；传送结果 `moved=0 failed=0`（它不算拴绳动物），但传送后它仍在玩家肩头：位置距玩家 1.6 格、`leashed=false`、`ridingOn=minecraft:player:...`。说明肩头鹦鹉的跟随由原生乘客传送完成，不需要也不应被手持拴绳规则拦截。
+
+**验证说明：** Node 模拟测试新增并覆盖：主手/副手持有拴绳、普通动物在无手持拴绳时被排除、鹦鹉在无手持拴绳时作为特例跟随、已骑乘玩家的鹦鹉不被二次传送。全部测试通过；实机截图与完整记录见 `SignWay-verification/live-test/LIVE_TEST_REPORT.md` 的 1.3.2 章节和 `screenshots-1.3.2/`。
+
 ### 1.3.1：修复玩家手中牵绳的持有者判定（实机发现并验证）
 
-**问题（Windows 1.26.71 实机发现）：** 1.3.0 判断“动物是否拴在当前玩家身上”时优先读取 `leashable.leashHolderEntityId`。实机中该字段对玩家牵绳返回的是**实体类型** `"minecraft:player"`，不是玩家唯一 id；真正可用的是 `leashable.leashHolder.id`（与 `player.id` 相等，实测形如 `-4294967295`）。结果是 1.3.0 收集到 0 只动物：玩家传送后动物留在原地，拴绳因距离断开。**1.3.0 的 Release 包存在该 bug，请使用 1.3.1。**
+**问题（Windows 1.26.71 实机发现）：** 1.3.0 判断“动物是否拴在当前玩家身上”时优先读取 `leashable.leashHolderEntityId`。实机中该字段对玩家牵绳返回的是**实体类型** `"minecraft:player"`，不是玩家唯一 id；真正可用的是 `leashable.leashHolder.id`（与 `player.id` 相等，实测形如 `-4294967295`）。结果是 1.3.0 收集到 0 只动物：玩家传送后动物留在原地，拴绳因距离断开。**1.3.0 的 Release 包存在该 bug，请使用 1.3.1 或更高版本（当前 1.3.2）。**
 
 **1.3.1 修复：**
 
@@ -170,7 +193,7 @@ A 进服放下并写好一块立式木牌后，B 用同维度普通左键即可�
 
 ```text
 SignWay/
-├── manifest.json            # format_version 2, header/script 版本 1.3.1，依赖 server + server-ui
+├── manifest.json            # format_version 2, header/script 版本 1.3.2，依赖 server + server-ui
 ├── pack_icon.png             # 木牌传送门像素图标
 ├── scripts/main.js           # 全部逻辑（约 1,000 行，无第三方库）
 └── texts/{languages.json,zh_CN.lang,en_US.lang}
@@ -200,7 +223,7 @@ world.afterEvents.entityHitBlock ──命中木牌──> openMenuFromAttack(pl
 - `scanArea()`：只枚举当前已加载维度；`updateEntryFromBlock()`只接受`isRegistryEligibleSign`。`syncDimension()`：只在方块实际可读且被确认不是合格立式牌/变空时才清理，`getBlock()===undefined`（未加载）必须保留记录；加载时才更新文字。
 - `openSignMenu()` async：分页循环 ActionForm，处理 `UserBusy`、取消、上一页/下一页，扫描+过滤+按同维距离排序；`finally` 清忙碌并设去抖。
 - `arrivalCandidatesLoaded/Unloaded`：生成木牌旁的站位候选，再以 `teleport(location,{dimension:player.dimension,checkForBlocks:true,keepVelocity:false})` 尝试。
-- `collectLeashedCompanions` / `teleportLeashedCompanions`：只收集 16 格内 `isLeashed` 且 `leashHolder` 为当前玩家的非玩家实体（本版跳过鹦鹉）；玩家传送成功后为动物寻找附近安全格，必要时用 `leashTo(player)` 恢复拴绳，并统计成功/失败数量。
+- `collectLeashedCompanions` / `teleportLeashedCompanions`：只收集 16 格内 `isLeashed` 且 `leashHolder` 为当前玩家的非玩家实体；普通动物要求 `isHoldingLead(player)`（主手或副手为 `minecraft:lead`），鹦鹉作为特例不受手持物品限制；玩家传送成功后为动物寻找附近安全格，已在玩家肩上的鹦鹉不二次 `teleport`，必要时用 `leashTo(player)` 恢复拴绳，并统计成功/失败数量。
 - `registerDebugTools()` 仅在 `DEBUG=true` 时生效；发布版 `DEBUG=false`，不存在给玩家的调试 scriptevent 行为。
 
 ## 给其他 AI 的复刻规格
@@ -215,11 +238,11 @@ world.afterEvents.entityHitBlock ──命中木牌──> openMenuFromAttack(pl
 
 ### 复刻步骤
 
-1. **脚手架**：写 `manifest.json`（header/script 当前1.3.1，声明 server、server-ui、本行为包），做 256×256 `pack_icon.png`，写 `zh_CN`/`en_US` 的包名描述；确认能被游戏作为行为包识别。
+1. **脚手架**：写 `manifest.json`（header/script 当前1.3.2，声明 server、server-ui、本行为包），做 256×256 `pack_icon.png`，写 `zh_CN`/`en_US` 的包名描述；确认能被游戏作为行为包识别。
 2. **持久登记**：实现维度归一化、木牌类型集合、单独的立式类型判断（只允许standing，wall/hanging全部排除）、sign key、`getText/getRawText` 双通道读正反面、世界动态属性读写。登记、刷新、扫描、目标验证都要用同一资格函数。
 3. **发现与同步**：订阅放置后、方块交互前（不取消编辑）、方块破坏后（移除登记）；待刷新队列每 10 tick 处理，文字为空不登记；进服延迟20 tick初始扫描；每100 tick按位移触发探索扫描；打开菜单时同步当前维度+附近扫描。**未加载判定很关键**：`getBlock()`返回`undefined`只代表当前不可读，不等于被拆；同步/待刷新/传送校验都必须保留。只有拿到实际方块并确认非木牌/空文字才清理。
 4. **列表**：ActionFormData，每页8，按距离排序；只显示当前维度、排除当前键、过滤空白；显示标签、维度、距离；附翻页。
-5. **安全传送**：先确认目标仍是同维度木牌并刷新文本；生成附近实体地面的站立候选；`teleport` 使用 `checkForBlocks:true`；错误/目标消失/无落点给明确提示；加维度双保险校验。传送前收集 16 格内 `minecraft:leashable`、`isLeashed` 且持有者为当前玩家的动物（排除玩家和本版暂不处理的鹦鹉），玩家到达后在附近安全格落地并确保 `leashTo(player)` 仍然/重新连接。
+5. **安全传送**：先确认目标仍是同维度木牌并刷新文本；生成附近实体地面的站立候选；`teleport` 使用 `checkForBlocks:true`；错误/目标消失/无落点给明确提示；加维度双保险校验。传送前收集 16 格内 `minecraft:leashable`、`isLeashed` 且持有者为当前玩家的动物；普通动物要求主手或副手实际持有 `minecraft:lead`，鹦鹉作为特例不受手持物品限制。玩家到达后在附近安全格落地并确保 `leashTo(player)` 仍然/重新连接；已在玩家肩上的鹦鹉由原生传送携带，不再二次传送。
 6. **单击交互**：`afterEvents.entityHitBlock` 只对玩家攻击**合格立式牌**触发，速度是“一次点击立即弹出”；同一按下的重复事件短时间去重。保留 `beforeEvents.playerBreakBlock` 取消非潜行破坏作为回退保护；潜行放行。墙牌/悬挂牌在命中前就直接忽略，走原版，不拦截破坏。
 7. **可选命令**：`system.beforeEvents.startup` 里通过 customCommandRegistry 注册 scan/list/menu，Any + 不要求作弊；命令回调不能在 before 事件里直接改状态，使用 `system.run`。
 8. **多人状态隔离**：任何临时 UI 锁/去抖都按 `player.id`；共享的只有世界登记/待刷新数据；不要用全局单个 `menuOpen` 布尔。
@@ -235,7 +258,7 @@ world.afterEvents.entityHitBlock ──命中木牌──> openMenuFromAttack(pl
 | 当前排除 | 对 A 立式牌打开 | 列表没有 A，有同世界其他有字立式牌 |
 | 立式/墙式过滤 | 立式牌写`GroundTeleport`；箱侧`wall_sign`写`ChestLabel`，再`/signway:scan`、debugstate/list | 仅立式牌计1并进登记；已写字的箱侧墙牌真实存在但0登记、不能作目的地；打墙牌不弹菜单 |
 | 同维传送 | 选「方块」 | 到旁人可站的位置，聊天提示成功 |
-| 牵绳动物跟随 | 玩家手持拴绳牵着 1～2 只动物（如牛、羊）再点木牌传送；另放拴在栅栏上的动物、未拴绳动物和鹦鹉作对照 | 只带走拴在传送玩家身上的动物，安全落在玩家附近且拴绳仍连接；栅栏/未拴绳/鹦鹉留在原地；提示随行数量 |
+| 牵绳动物跟随 | 主手或副手留一根拴绳，拴着牛、羊和鹦鹉后传送；再切到非拴绳物品、空手各测一次；另放拴在栅栏上的动物和未拴绳动物作对照；另让一只驯服鹦鹉停在肩头 | 普通动物只有主手/副手实际握着拴绳时才跟随，否则留在原地；鹦鹉作为特例跟随；肩头鹦鹉由原生传送带走且不被拉下肩；栅栏/未拴绳动物不跟随；提示随行数量 |
 | 远距离连续往返 | 同维度一近一远两块牌，传远处后再开列表/菜单、再传回来，全程不重进世界 | 两块一直登记、可多次互传；未加载时列表不消失，加载后确认被拆的牌才清理 |
 | 维度隔离 | 三维度各放牌同时登记，查看列表与传送 | 各世界仅见自己，跨维度不可能 |
 | 分页 | 超过8个同维有字牌 | 上下页翻页稳定、选择映射正确 |
@@ -261,6 +284,7 @@ world.afterEvents.entityHitBlock ──命中木牌──> openMenuFromAttack(pl
 - 主世界、下界、末地同时有真实测试牌时，各维度菜单/命令列表只显示当前维度条目，实际传送只在本维度成功，不能跨维度。
 - 同维远距离：旧未加载误删问题修复后，下界 A/B 相距300格，从B选A成功、列表仍有两块；不重进世界再次打开并选B成功传回，列表仍完整。未加载只保留，实际读到非牌/空文字才清理。
 - 1.2.0立式过滤：隔离石平台上放立式牌 `GroundTeleport`，旁边箱子侧面贴有字墙牌 `ChestLabel`。两块真实存在并能正常写字；`/signway:scan` 只登记立式牌，debugstate中登记不含 `ChestLabel`。墙牌不弹菜单、不能作目的地、普通左键走原版。
+- 1.3.2 拴绳与鹦鹉：主手持有拴绳时，牛、羊、拴绳鹦鹉 3 只一起传送到玩家身边（`moved=3 failed=0`）；切到皮革、主副手无拴绳时只有鹦鹉作为特例跟随（`moved=1`），牛、羊留在约 101.2 格外；主副手为空时肩头鹦鹉仍随玩家传送并保持 `ridingOn=player`。
 - 测试后恢复安装后的干净快照，临时牌、位置、游戏模式改动被回滚；正式安装 `DEBUG=false`。
 
 已知边界：
@@ -268,7 +292,7 @@ world.afterEvents.entityHitBlock ──命中木牌──> openMenuFromAttack(pl
 - 安全落点、维度隔离与立式过滤在本地实测，未在生产公网服务器多账号长时间压测。
 - 200条是登记设计上限；服务器需允许正常成员放置、破坏和交互。
 - 本 Mod 只读木牌文字并自行登记，不提供不可破坏、防爆或恢复逻辑；普通左键不拆牌是交互保护，潜行+左键仍按原版拆除。
-- 1.3.1 的拴绳跟随仅覆盖主世界/下界/末地同维度内、距玩家 16 格以内且牵绳持有者为当前传送玩家的动物；鹦鹉暂不处理，留待下个版本。玩家手中牵绳的牛、羊跟随及拴绳保持在 Windows 1.26.71 实机验证；统计或边界情况仍需按实际世界验证。
+- 1.3.2 的拴绳跟随仅覆盖主世界/下界/末地同维度内、距玩家 16 格以内且牵绳持有者为当前传送玩家的动物。普通动物要求传送瞬间主手或副手仍有一根拴绳物品（生存模式使用拴绳会被消耗，用完最后一根后需再拿一根）；若手里没有拴绳则留在原地。鹦鹉是特例：被拴绳拴住的鹦鹉不要求手持备用拴绳，驯服并停在肩头的鹦鹉由玩家传送原生携带。Windows 1.26.71 已实机验证牛、羊、拴绳鹦鹉和肩头鹦鹉；统计或边界情况仍需按实际世界验证。
 - 未加载区块 `getBlock()===undefined` 不等于木牌不存在，必须保留；若某些第三方服务端脚本API行为不同，先在测试世界验证。
 - 发布 `DEBUG=false`，不提供玩家可用诊断命令；命令 `signway:scan/list/menu` 是普通操作入口，不要求作弊。
 
@@ -278,15 +302,15 @@ world.afterEvents.entityHitBlock ──命中木牌──> openMenuFromAttack(pl
 
 ## 常见问题
 
-**为什么左键没弹窗？** 确认未潜行，且点的是立在地面/方块顶面的立式木牌；墙牌、悬挂牌、箱子上的标签牌只作装饰。普通左键点一下，不用长按。旧1.0.0是按住触发，请更新到1.3.1并完全重启。
+**为什么左键没弹窗？** 确认未潜行，且点的是立在地面/方块顶面的立式木牌；墙牌、悬挂牌、箱子上的标签牌只作装饰。普通左键点一下，不用长按。旧1.0.0是按住触发，请更新到1.3.2并完全重启。
 
 **为什么别的维度木牌不见了？** 这是按维度严格隔离的设计：去对应维度才显示，不能跨维度传送；换维度不会销毁登记数据。
 
 **为什么贴着墙/箱子安装的牌不参与？** 1.2.0只让立式牌作传送点；墙牌和悬挂牌仍可原版写字，但不会进登记、菜单或目标。
 
-**为什么有时列表少一块远牌？** 当前1.3.1保留未加载区块中的登记，只有实际读到方块已不是牌或文字清空才清理。若仍发生，请确认服务端/客户端均为1.3.1并记录坐标与加载状态；旧1.1.0的未加载误删已修复。
+**为什么有时列表少一块远牌？** 当前1.3.2保留未加载区块中的登记，只有实际读到方块已不是牌或文字清空才清理。若仍发生，请确认服务端/客户端均为1.3.2并记录坐标与加载状态；旧1.1.0的未加载误删已修复。
 
-**我牵着动物传送，它会跟着走吗？** 会。1.3.1 会扫描玩家 16 格内、牵绳确实拴在当前玩家身上的动物（不含鹦鹉），玩家到达后把它们带到附近安全位置并保持/恢复拴绳。拴在栅栏上、未拴绳或只离得很远的动物不会跟随；如果附近没有空位导致个别动物无法传送，聊天会提示未能跟上的数量。1.3.0 因持有者字段判断错误实际不会带走动物，请升级到 1.3.1。
+**我牵着动物传送，它会跟着走吗？** 1.3.2 会扫描 16 格内确实拴在当前玩家身上的动物；普通动物只有在主手或副手还握着拴绳（`minecraft:lead`）时才跟随，没有手持拴绳就留在原地。鹦鹉作为特例即使没有备用拴绳也会跟随；驯服并停在肩头的鹦鹉由玩家传送原生带过去。玩家到达后动物会被放到附近安全位置并保持/恢复拴绳；拴在栅栏上、未拴绳或离得很远的动物不会跟随；如果附近没有空位导致个别动物无法传送，聊天会提示未能跟上的数量。注意生存模式使用拴绳会消耗物品，用完最后一根后需再拿一根再传送。1.3.1 及更早版本的持有人判定请以本版为准。
 
 **传送会不会卡在墙里？** 会先在目标牌旁按已加载/未加载情况生成候选站位，用 `teleport(...,{checkForBlocks:true})` 逐个尝试；失败会提示没有安全落点，不会把玩家传到异维度。
 
