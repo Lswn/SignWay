@@ -586,7 +586,11 @@ function collectLeashedCompanions(player) {
       if (IGNORED_LEASH_COMPANION_TYPES.has(entity.typeId)) continue;
       const leashable = entity.getComponent(EntityComponentTypes.Leashable);
       if (!leashable || leashable.isLeashed !== true) continue;
-      const holderId = leashable.leashHolderEntityId ?? leashable.leashHolder?.id;
+      // In current Bedrock, leashHolderEntityId can be the holder's TYPE id
+      // (for example "minecraft:player"), so compare the actual holder entity
+      // id first. Fall back to leashHolderEntityId only when no holder object
+      // is exposed.
+      const holderId = leashable.leashHolder?.id ?? leashable.leashHolderEntityId;
       if (holderId !== player.id) continue;
       const at = entity.location;
       companions.push({
@@ -696,7 +700,7 @@ function teleportLeashedCompanions(player, companions) {
     try {
       const leashable = entity.getComponent(EntityComponentTypes.Leashable);
       if (leashable) {
-        const holderId = leashable.leashHolderEntityId ?? leashable.leashHolder?.id;
+        const holderId = leashable.leashHolder?.id ?? leashable.leashHolderEntityId;
         if (leashable.isLeashed !== true || holderId !== player.id) {
           leashable.leashTo(player);
         }
