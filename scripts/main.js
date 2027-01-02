@@ -21,6 +21,7 @@ const PAGE_SIZE = 8;
 const DEFAULT_SCAN_RADIUS = 24;
 const PENDING_REFRESH_TTL = 1200;
 const LEASH_FOLLOW_RADIUS = 16;
+const COMPANION_ARRIVAL_DELAY_TICKS = 2;
 // Leash followers are determined by the leash-holder relationship only. A lead
 // item is consumed when it is attached, so the player's current hand contents
 // must not be used as a requirement. Parrots additionally get their own
@@ -777,6 +778,13 @@ async function teleportToSign(player, entry) {
         dimension: targetDimension,
         checkForBlocks: true,
         keepVelocity: false
+      });
+      // The destination chunk may not have readable neighbor blocks on the
+      // same tick as the player teleport. Waiting briefly lets safe-cell
+      // checks succeed instead of falling back onto the player's own cell
+      // (which can hide a leashed pet, especially a cat, from its owner).
+      await new Promise((resolve) => {
+        system.runTimeout(resolve, COMPANION_ARRIVAL_DELAY_TICKS);
       });
       const companionResult = teleportLeashedCompanions(player, companions);
       try {
